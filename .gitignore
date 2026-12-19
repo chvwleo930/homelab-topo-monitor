@@ -1,0 +1,12 @@
+# Local private inventory & runtime files
+inventory.yaml
+.monitor.env
+.monitor.log
+.monitor.pid
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

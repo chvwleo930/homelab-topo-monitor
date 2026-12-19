@@ -1,0 +1,12 @@
+[project]
+name = "homelab-topo-monitor"
+version = "0.1.0"
+description = "Declarative YAML-driven Homelab & Multi-VPS SVG Topology Generator + Lightweight Live Probe Server"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0.2",
+]
+
+[project.scripts]
+homelab-topo = "topo_build:main"
+homelab-monitor = "monitor_server:main"

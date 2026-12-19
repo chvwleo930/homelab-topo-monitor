@@ -1,0 +1,53 @@
+meta:
+  title: "Example Homelab & Multi-VPS Topology"
+  subtitle: "Home LAN · Tailscale Mesh · Multi-Region Cloud VPS · Edge Observability"
+
+redactions:
+  - match: "lab.example.net"
+    replace: "redacted.example.org"
+  - match: "198.51.100."
+    replace: "x.x.x."
+
+tiers:
+  - name: "TIER 1 · HOME LAN & WORKSTATIONS"
+    color: "#38bdf8"
+    nodes:
+      - name: "Core Router (Wi-Fi 7)"
+        address: "192.0.2.1"
+        role: "PPPoE Gateway · VLAN · DNS"
+        tags: ["LAN", "2.5GbE"]
+      - name: "Mini-PC Always-On Hub"
+        address: "192.0.2.3"
+        role: "Debian · WOL Jumpbox · Backup"
+        tags: ["24/7", "Tailscale"]
+      - name: "NAS Storage"
+        address: "192.0.2.10"
+        role: "SMB Archive · Cold Backups"
+        tags: ["RAID", "SMB"]
+      - name: "Compute Workstation"
+        address: "192.0.2.20"
+        role: "On-demand GPU/CPU · Auto S3 Sleep"
+        tags: ["WOL", "SSH"]
+
+  - name: "TIER 2 · CLOUD VPS FLEET"
+    color: "#34d399"
+    nodes:
+      - name: "US-West Ingress"
+        address: "198.51.100.10 · us.lab.example.net"
+        role: "Caddy Reverse Proxy · TLS Edge"
+        tags: ["HTTPS", "CN2"]
+      - name: "Tokyo Relay"
+        address: "198.51.100.20 · jp.lab.example.net"
+        role: "Low-Latency East Asia Relay"
+        tags: ["35ms", "Sentinel"]
+      - name: "EU Sentinel"
+        address: "198.51.100.30 · eu.lab.example.net"
+        role: "Cross-Region Probe & Cert Watcher"
+        tags: ["Probe", "TLS"]
+
+probes:
+  - id: "example-tls"
+    label: "Example HTTPS :443"
+    kind: "tls"
+    host: "example.com"
+    port: 443
